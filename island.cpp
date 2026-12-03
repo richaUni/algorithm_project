@@ -129,17 +129,39 @@ void rootGrowing(int x, int y, vector<vector<int>>& map,std::mt19937& gen, doubl
 }
 int main()
 {
-	// vector<vector<int>> g = { {0,0,0,0,0},
-	// 			  {1,1,1,1,1}};
-	// // std::cout<< maxAreaOfIsland(g)<<'\n';
-	// // g = {{1,1,1,0,0},
-	//      {0,1,1,1,0}};
+	vector<vector<int>> g = { {0,0,0,0,0},
+				  {1,1,1,1,1}};
+	std::cout<< maxAreaOfIsland(g)<<'\n';
+	g = {{1,1,1,0,0},
+	     {0,1,1,1,0}};
 
-	// std::cout<< maxAreaOfIsland(g)<<'\n';
-	// vector<vector<int>> g2 ={{0,1,1,1,0,0,0,0,0,0},
-				 // {1,1,1,0,1,1,0,0,1,1},
-				 // {0,0,0,0,0,1,0,0,1,1},
-				 // {0,0,0,0,0,1,1,1,1,1}};
+	std::cout<< maxAreaOfIsland(g)<<'\n';
+	vector<vector<int>> g2 ={{0,1,1,1,0,0,0,0,0,0},
+				 {1,1,1,0,1,1,0,0,1,1},
+				 {0,0,0,0,0,1,0,0,1,1},
+				 {0,0,0,0,0,1,1,1,1,1}};
+
+	std::cout<< maxAreaOfIsland(g2)<<'\n';
+
+	// All water: expected 0
+    g = {{0, 0},
+         {0, 0}};
+    std::cout << maxAreaOfIsland(g) << '\n';
+
+    // Single land cell: expected 1
+    g = {{1}};
+    std::cout << maxAreaOfIsland(g) << '\n';
+
+    // Diagonal land: expected 1
+    g = {{1, 0},
+         {0, 1}};
+    std::cout << maxAreaOfIsland(g) << '\n';
+
+    // All land: expected 4
+    g = {{1, 1},
+         {1, 1}};
+    std::cout << maxAreaOfIsland(g) << '\n';
+
 	vector<vector<int>> map = mapGenerator(10,10);
 	for(int i =0; i<10;i++)
 	{
@@ -149,8 +171,7 @@ int main()
 		}
 		std::cout<<'\n';
 	}
-	// std::cout<< maxAreaOfIsland(g2)<<'\n';
-				
+
 	return 0;
 }
 
