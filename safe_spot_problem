@@ -1,0 +1,32 @@
+1.Define island as 1 , and water as 0
+2. use a new  vector for the height of each cell in the map
+3. For the height in water, neighbors in four direcitons has to be "discretly continues", it means consecutive digits: 
+	for example : [1,0,1]
+		      [2,1,2]
+		      [3,2,1]
+4. island's height do not have such constrain
+5. If the a neighbor of a land cell is water, and water's height is 2 unit higher than the land, then the land will turn into water, with
+:  water's high = waters' hight -1
+:  land's height = lands'height +1
+Assume we are in a simulation where in each new frame, the height of the water will increase by 1, if a water become non-consecutive while this process the water neighbor with higher height, will dstribute one to the water cell that just drown a land cell or a water cell just distributed a unit to another water cell.
+Problem: write a function that return the position(i,j) of the land cell that lives the longest frames
+Problem : find the max are of island after n frames
+For example : 
+		[6,9,2]		[0,1,1]		
+		[5,4,1] with 	[0,1,1]
+		[4,5,3]		[0,1,1]
+
+First Frame : 
+after one unit arise
+[7,9,2]		[7,9,2]
+[6,4,1] -> 	[5,5,1]
+[5,5,3] 	[5,5,3]
+then water distribution
+		[6,9,2]		[0,1,1]
+		[6,5,1]  with 	[0,0,1]
+		[5,5,3]		[0,1,1]
+
+edge case :	[7 5]
+		[8 6]
+
+		if a multiple water cell can eat a single land, the higher cell eat it ;
